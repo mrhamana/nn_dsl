@@ -1,0 +1,32 @@
+# Iris Classifier — Neural Network DSL Example
+#
+# This script trains a feed-forward neural network on the
+# classic Iris dataset to classify flowers into 3 species.
+
+network IrisClassifier {
+    input 4
+    hidden 16 relu
+    hidden 8 relu
+    output 3 softmax
+}
+
+data {
+    file "iris.csv"
+    target "species"
+    normalize true
+    split 0.8
+}
+
+train {
+    epochs 200
+    learning_rate 0.01
+    batch_size 16
+    loss cross_entropy
+    print_every 20
+    save_weights "iris_weights.json"
+}
+
+predict {
+    load_weights "iris_weights.json"
+    input [5.1, 3.5, 1.4, 0.2]
+}

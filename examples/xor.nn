@@ -1,0 +1,27 @@
+# XOR Problem — Neural Network DSL Example
+#
+# This script trains a small network to learn XOR.
+# Uses a CSV with all 4 XOR data points.
+
+network XOR {
+    input 2
+    hidden 8 relu
+    hidden 4 relu
+    output 1 sigmoid
+}
+
+data {
+    file "xor.csv"
+    target "y"
+    normalize false
+    split 1.0
+}
+
+train {
+    epochs 1000
+    learning_rate 0.05
+    batch_size 4
+    loss mse
+    print_every 100
+    save_weights "xor_weights.json"
+}
